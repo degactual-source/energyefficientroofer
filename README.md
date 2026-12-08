@@ -15,11 +15,12 @@ Static marketing website for Energy Efficient Roofer — roofing, siding, gutter
 
 Hosted via GitHub Pages on the `main` branch.
 
-## Tracking & abandoned quote cart
+## Tracking & instant estimator lead funnel
 
 - Config: `js/tracking-config.js` — set `metaPixelId` (and optional Google IDs)
 - Loader: `js/eer-tracking.js` — Meta Pixel PageView, AddToCart, InitiateCheckout, Lead, AbandonCart
-- Landing: `lp/storm-quote.html` — 3-step quote cart with resume bar sitewide
-- Styles: quote cart + resume bar in `styles.css` (navy `#1B2A4A` / gold `#C5A258`)
+- Estimator: `js/instant-estimator.js` — public $ range from address + home size + reason (`$700/sq` deck target)
+- Landing: `lp/storm-quote.html` — **single clean form** (address → estimate, name, email, phone, reason)
+- Styles: lead funnel + resume bar in `styles.css` (navy `#1B2A4A` / gold `#C5A258`)
 
-Abandoned cart = unfinished quote package request (not ecommerce SKUs). Leaving mid-flow fires `AbandonCart` once per session.
+Abandoned cart = estimate started / draft filled, form not submitted. Leaving fires `AbandonCart` once per session; other pages show a resume bar.

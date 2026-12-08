@@ -213,7 +213,7 @@
       "<span>Your " +
       (cart.items[0].name || "quote") +
       " request is saved.</span>" +
-      '<a class="btn btn-primary btn-sm" href="/lp/storm-quote.html#quote-cart">Resume quote</a>' +
+      '<a class="btn btn-primary btn-sm" href="/lp/storm-quote.html#lead-funnel">Resume estimate</a>' +
       '<button type="button" class="eer-resume-dismiss" aria-label="Dismiss">×</button>' +
       "</div>";
     d.body.appendChild(bar);
