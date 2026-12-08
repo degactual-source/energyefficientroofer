@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Instant Roof Estimate — Address + Lead Form | Energy Efficient Roofer</title>
+  <meta name="description" content="Enter your CT or Westchester address for an instant roof estimate range, then leave your name, email, phone, and reason for contact. GAF Certified Plus · CT HIC.0672649.">
+  <link rel="canonical" href="https://www.theenergyefficientroofer.com/lp/storm-quote.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.theenergyefficientroofer.com/lp/storm-quote.html">
+  <meta property="og:title" content="Instant Roof Estimate — Energy Efficient Roofer">
+  <meta property="og:description" content="Address in → instant estimate range. Name, email, phone, and why you’re calling — one clean form.">
+  <meta property="og:site_name" content="Energy Efficient Roofer">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/tracking-config.js"></script>
+  <script src="/js/eer-tracking.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lead-funnel">Skip to estimate form</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="nav__logo" aria-label="Energy Efficient Roofer — Home">
+          <div class="nav__logo-mark" aria-hidden="true">EER</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">Energy Efficient Roofer</span>
+            <span class="nav__logo-tagline">GAF Certified Plus · CT &amp; NY</span>
+          </div>
+        </a>
+        <div class="nav__actions">
+          <a href="tel:+12033400036" class="nav__phone">(203) 340-0036</a>
+          <a href="/contact.html" class="btn btn--primary btn--sm">Talk to Mike</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero--compact">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="container hero__inner">
+          <p class="hero__eyebrow">Auto estimator · CT &amp; Westchester</p>
+          <h1>Instant estimate from your <span class="accent">address</span></h1>
+          <p class="hero__sub">One form. Address runs the estimator. Then name, email, phone, and why you’re reaching out — no multi-step wizard.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="lead-funnel">
+      <div class="container lead-funnel">
+        <form id="lead-form" class="lead-form" novalidate>
+          <fieldset class="lead-block">
+            <legend>Property</legend>
+            <label class="lead-field">
+              Street address
+              <input
+                id="lead-address"
+                name="address"
+                type="text"
+                autocomplete="street-address"
+                placeholder="123 Main St, Westport, CT 06880"
+                required
+              >
+            </label>
+            <label class="lead-field">
+              Approx. home size
+              <select id="lead-size" name="size" required>
+                <option value="unknown">Not sure</option>
+                <option value="small">Under 1,500 sq ft living</option>
+                <option value="medium" selected>1,500–2,500 sq ft living</option>
+                <option value="large">2,500–3,500 sq ft living</option>
+                <option value="xl">Over 3,500 sq ft living</option>
+              </select>
+            </label>
+            <label class="lead-field">
+              Reason for contact
+              <select id="lead-reason" name="reason" required>
+                <option value="replacement">Full roof replacement</option>
+                <option value="repair">Repair</option>
+                <option value="storm">Storm / insurance claim</option>
+                <option value="inspection">Free inspection only</option>
+                <option value="gutters">Gutters / edge systems</option>
+                <option value="solar">Solar-ready / energy efficiency</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+            <button type="button" class="btn btn--primary" id="lead-run-estimate">
+              Run instant estimate
+            </button>
+          </fieldset>
+
+          <div id="estimate-panel" class="estimate-panel" hidden aria-live="polite">
+            <p class="estimate-kicker" id="estimate-label">Instant range</p>
+            <p class="estimate-range" id="estimate-range">—</p>
+            <p class="estimate-note" id="estimate-note"></p>
+          </div>
+
+          <fieldset class="lead-block">
+            <legend>Contact</legend>
+            <div class="lead-grid">
+              <label class="lead-field">
+                Name
+                <input id="lead-name" name="name" type="text" autocomplete="name" required>
+              </label>
+              <label class="lead-field">
+                Phone
+                <input id="lead-phone" name="phone" type="tel" autocomplete="tel" required>
+              </label>
+              <label class="lead-field lead-field--full">
+                Email
+                <input id="lead-email" name="email" type="email" autocomplete="email" required>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="lead-actions">
+            <button type="submit" class="btn btn--primary btn--lg" id="lead-submit">
+              Send my estimate request
+            </button>
+            <p class="lead-fineprint">
+              You’ll get a measured quote after inspection. CT HIC.0672649 · GAF Certified Plus ·
+              <a href="tel:+12033400036">(203) 340-0036</a>
+            </p>
+          </div>
+
+          <div id="lead-success" class="lead-success" hidden>
+            <h2>Request sent</h2>
+            <p>Thanks — if your email client opened, hit send. Or call <a href="tel:+12033400036">(203) 340-0036</a>.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Energy Efficient Roofer · <a href="/contact.html">Contact</a> · <a href="/insurance-claims.html">Insurance claims</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/instant-estimator.js"></script>
+  <script src="/js/quote-cart.js"></script>
+</body>
+</html>
