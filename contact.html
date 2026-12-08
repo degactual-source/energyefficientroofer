@@ -855,5 +855,20 @@
   </div>
 </footer>
 
+  <script src="/js/tracking-config.js"></script>
+  <script src="/js/eer-tracking.js"></script>
+  <script>
+    (function () {
+      var form = document.querySelector(".contact-form");
+      if (!form || !window.EER) return;
+      form.addEventListener("submit", function () {
+        if (EER.cart && EER.cart.read() && EER.cart.read().items && EER.cart.read().items.length) {
+          EER.cart.completeLead({ source: "contact_form" });
+        } else if (EER.track) {
+          EER.track("Lead", { content_name: "contact_form", currency: "USD", value: 0 });
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

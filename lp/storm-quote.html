@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow">
+  <title>Free Storm Roof Quote — CT &amp; NY | Energy Efficient Roofer</title>
+  <meta name="description" content="Build your storm / roof quote in 3 steps. Free inspection, claim assist, or full replacement estimate from Energy Efficient Roofer — GAF Certified Plus, CT HIC.0672649.">
+  <link rel="canonical" href="https://www.theenergyefficientroofer.com/lp/storm-quote.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.theenergyefficientroofer.com/lp/storm-quote.html">
+  <meta property="og:title" content="Free Storm Roof Quote — Energy Efficient Roofer">
+  <meta property="og:description" content="Pick a package, tell us about the property, and request your free inspection or quote. Serving CT and Westchester NY.">
+  <meta property="og:site_name" content="Energy Efficient Roofer">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="/js/tracking-config.js"></script>
+  <script src="/js/eer-tracking.js"></script>
+  <!-- Meta Pixel noscript fallback when ID is set in tracking-config.js -->
+  <noscript id="eer-pixel-noscript"></noscript>
+</head>
+<body>
+  <a class="skip-link" href="#quote-cart">Skip to quote builder</a>
+
+  <header class="site-header" role="banner">
+    <div class="container">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="/" class="nav__logo" aria-label="Energy Efficient Roofer — Home">
+          <div class="nav__logo-mark" aria-hidden="true">EER</div>
+          <div class="nav__logo-text">
+            <span class="nav__logo-name">Energy Efficient Roofer</span>
+            <span class="nav__logo-tagline">GAF Certified Plus · CT &amp; NY</span>
+          </div>
+        </a>
+        <div class="nav__actions">
+          <a href="tel:+12033400036" class="nav__phone">(203) 340-0036</a>
+          <a href="/contact.html" class="btn btn--primary btn--sm">Talk to Mike</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero hero--compact">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__content">
+        <div class="container hero__inner">
+          <p class="hero__eyebrow">Storm &amp; roof quote · Connecticut &amp; Westchester</p>
+          <h1>Get a clear next step for your <span class="accent">roof</span> — without the hard sell</h1>
+          <p class="hero__sub">Choose a package, share a few details, and we save your progress. Leave mid-way and you can resume — we also use that signal to follow up only if you want help.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quote-cart">
+      <div class="container quote-cart">
+        <ol class="quote-steps" aria-label="Quote progress">
+          <li data-step-indicator="1" class="is-active">1. Package</li>
+          <li data-step-indicator="2">2. Property</li>
+          <li data-step-indicator="3">3. Contact</li>
+          <li data-step-indicator="4">4. Done</li>
+        </ol>
+
+        <p class="quote-selected-label">Selected: <span id="quote-selected">No package selected yet.</span></p>
+
+        <!-- Step 1 -->
+        <div data-quote-step="1">
+          <h2>What do you need?</h2>
+          <p class="lead">This is your quote cart — pick one to start. You can change it before you submit.</p>
+          <div id="quote-packages" class="quote-packages" role="list"></div>
+          <div class="quote-actions">
+            <button type="button" class="btn btn--primary" id="quote-to-details" disabled>Continue</button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div data-quote-step="2" hidden>
+          <h2>About the property</h2>
+          <div class="quote-fields">
+            <label>
+              Town / city
+              <input id="quote-town" type="text" autocomplete="address-level2" placeholder="e.g. Westport, CT" required>
+            </label>
+            <label>
+              What’s going on?
+              <select id="quote-issue">
+                <option value="storm">Storm / hail / wind damage</option>
+                <option value="leak">Active leak</option>
+                <option value="aging">Aging roof / replacement</option>
+                <option value="energy">Energy efficiency / solar-ready</option>
+                <option value="other">Not sure — need advice</option>
+              </select>
+            </label>
+          </div>
+          <div class="quote-actions">
+            <button type="button" class="btn btn--secondary" data-quote-back="1">Back</button>
+            <button type="button" class="btn btn--primary" id="quote-to-contact">Continue to contact</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div data-quote-step="3" hidden>
+          <h2>Where should we reach you?</h2>
+          <form id="quote-form" class="quote-fields">
+            <label>
+              Name
+              <input id="quote-name" name="name" type="text" autocomplete="name" required>
+            </label>
+            <label>
+              Phone
+              <input id="quote-phone" name="phone" type="tel" autocomplete="tel" required>
+            </label>
+            <label>
+              Email (optional)
+              <input id="quote-email" name="email" type="email" autocomplete="email">
+            </label>
+            <div class="quote-actions">
+              <button type="button" class="btn btn--secondary" data-quote-back="2">Back</button>
+              <button type="submit" class="btn btn--primary">Request my quote</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 4 -->
+        <div data-quote-step="4" hidden>
+          <h2>Request queued</h2>
+          <p class="lead">Thanks — your quote cart was submitted. If your email client opened, hit send. You can also call <a href="tel:+12033400036">(203) 340-0036</a>.</p>
+          <a class="btn btn--primary" href="/">Back to home</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted">
+      <div class="container">
+        <h2>Why Energy Efficient Roofer</h2>
+        <ul class="trust-list">
+          <li>GAF Certified Plus · CT HIC.0672649</li>
+          <li>USMC veteran-owned · 20+ years in CT / Westchester</li>
+          <li>$2M+ in storm claim work managed</li>
+          <li>Site hub: theenergyefficientroofer.com</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; Energy Efficient Roofer · <a href="/contact.html">Contact</a> · <a href="/insurance-claims.html">Insurance claims</a></p>
+    </div>
+  </footer>
+
+  <script src="/js/quote-cart.js"></script>
+</body>
+</html>

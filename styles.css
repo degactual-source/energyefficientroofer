@@ -1812,3 +1812,179 @@ p + p { margin-top: var(--space-4); }
   h2 { font-size: 18pt; }
   h3 { font-size: 14pt; }
 }
+
+/* ============================================================
+   Quote cart + abandoned-cart resume bar (landing pages)
+   ============================================================ */
+
+.hero--compact .hero__content { padding-block: var(--space-16); }
+.hero--compact { min-height: auto; }
+
+.quote-cart {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-block: var(--space-12);
+}
+
+.quote-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--space-6);
+}
+
+.quote-steps li {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border-light);
+  background: var(--color-white);
+}
+
+.quote-steps li.is-active {
+  color: var(--color-navy);
+  border-color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 18%, white);
+}
+
+.quote-steps li.is-done {
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+.quote-selected-label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-6);
+}
+
+.quote-packages {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.quote-pkg {
+  text-align: left;
+  cursor: pointer;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+  padding: var(--space-5);
+  display: grid;
+  gap: 0.35rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  font: inherit;
+  color: inherit;
+}
+
+.quote-pkg strong {
+  color: var(--color-navy);
+  font-size: var(--font-size-lg);
+}
+
+.quote-pkg span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.quote-pkg:hover,
+.quote-pkg.is-selected {
+  border-color: var(--color-gold);
+  box-shadow: 0 8px 24px rgb(27 42 74 / 0.08);
+}
+
+.quote-fields {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.quote-fields label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy);
+  font-size: var(--font-size-sm);
+}
+
+.quote-fields input,
+.quote-fields select {
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  color: var(--color-text);
+}
+
+.quote-fields input:focus,
+.quote-fields select:focus {
+  outline: 2px solid var(--color-gold);
+  border-color: var(--color-gold);
+}
+
+.quote-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.section--muted {
+  background: var(--color-light);
+  padding-block: var(--space-12);
+}
+
+.trust-list {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.1rem;
+  color: var(--color-text);
+}
+
+.eer-resume-cart {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-navy);
+  color: var(--color-white);
+  box-shadow: 0 -8px 28px rgb(17 29 52 / 0.35);
+}
+
+.eer-resume-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.eer-resume-inner span {
+  opacity: 0.85;
+  font-size: var(--font-size-sm);
+}
+
+.eer-resume-dismiss {
+  margin-left: auto;
+  background: transparent;
+  border: 0;
+  color: var(--color-white);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn--sm {
+  padding: 0.45rem 0.9rem;
+  font-size: var(--font-size-sm);
+}
