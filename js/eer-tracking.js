@@ -6,9 +6,99 @@
   var cfg = w.EER_TRACKING || {};
   var STORAGE_KEY = "eer_quote_cart_v1";
   var ABANDON_FLAG = "eer_abandon_fired_v1";
+  var ATTR_KEY = "eer_mkt_attr_v1";
 
   function log() {
     if (cfg.debug && w.console) console.log.apply(console, ["[EER tracking]"].concat([].slice.call(arguments)));
+  }
+
+  function qs() {
+    try {
+      return new URLSearchParams(w.location.search || "");
+    } catch (e) {
+      return { get: function () { return null; } };
+    }
+  }
+
+  function captureAttribution() {
+    var p = qs();
+    var existing = null;
+    try {
+      existing = JSON.parse(w.sessionStorage.getItem(ATTR_KEY) || "null");
+    } catch (e) {
+      existing = null;
+    }
+    var attr = existing || {};
+    ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"].forEach(function (k) {
+      var v = p.get(k);
+      if (v) attr[k] = v;
+    });
+    var variant = p.get("variant") || p.get("v") || p.get("ab");
+    if (variant) attr.variant = String(variant).toUpperCase();
+    if (!attr.variant) attr.variant = cfg.defaultVariant || "A";
+    if (p.get("campaign_id")) attr.campaign_id = p.get("campaign_id");
+    if (!attr.campaign_id && attr.utm_campaign) attr.campaign_id = attr.utm_campaign;
+    if (p.get("city")) attr.city = p.get("city");
+    attr.page = w.location.pathname;
+    attr.capturedAt = Date.now();
+    try {
+      w.sessionStorage.setItem(ATTR_KEY, JSON.stringify(attr));
+    } catch (e2) { /* ignore */ }
+    return attr;
+  }
+
+  function getAttribution() {
+    try {
+      var a = JSON.parse(w.sessionStorage.getItem(ATTR_KEY) || "null");
+      if (a) return a;
+    } catch (e) { /* ignore */ }
+    return captureAttribution();
+  }
+
+  function postEvent(eventName, params) {
+    params = params || {};
+    var attr = getAttribution();
+    var url =
+      (cfg.eventsWebhookUrl || "").trim() ||
+      ((cfg.leadWebhookUrl || "").trim().replace(/\/leads\/?$/, "/events"));
+    if (!url) return;
+    var body = {
+      event_name: eventName,
+      event: eventName,
+      variant: attr.variant || params.variant,
+      variant_key: attr.variant || params.variant,
+      campaign_id: attr.campaign_id || params.campaign_id || "",
+      channel: attr.utm_source || "",
+      city: params.city || attr.city || "",
+      state: params.state || "",
+      zip: params.zip || "",
+      value: params.value,
+      utm_source: attr.utm_source,
+      utm_medium: attr.utm_medium,
+      utm_campaign: attr.utm_campaign,
+      utm_content: attr.utm_content,
+      utm_term: attr.utm_term,
+      page: attr.page || w.location.pathname,
+      meta: params,
+    };
+    var headers = { "Content-Type": "application/json" };
+    if (cfg.leadWebhookToken) headers.Authorization = "Bearer " + cfg.leadWebhookToken;
+    try {
+      if (w.navigator && typeof w.navigator.sendBeacon === "function") {
+        var blob = new Blob([JSON.stringify(body)], { type: "application/json" });
+        w.navigator.sendBeacon(url, blob);
+        return;
+      }
+      fetch(url, {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify(body),
+        mode: "cors",
+        keepalive: true,
+      }).catch(function () {});
+    } catch (err) {
+      log("postEvent error", err);
+    }
   }
 
   /* ---------- Meta Pixel ---------- */
@@ -65,6 +155,10 @@
 
   function track(eventName, params) {
     params = params || {};
+    var attr = getAttribution();
+    params.utm_source = params.utm_source || attr.utm_source;
+    params.utm_campaign = params.utm_campaign || attr.utm_campaign;
+    params.variant = params.variant || attr.variant;
     try {
       if (typeof w.fbq === "function") {
         if (eventName.indexOf("Abandon") === 0 || eventName.indexOf("Resume") === 0) {
@@ -78,6 +172,17 @@
       }
     } catch (err) {
       log("track error", err);
+    }
+    // Mirror key funnel events to marketing analytics (split tests / geo)
+    if (
+      eventName === "ViewContent" ||
+      eventName === "AddToCart" ||
+      eventName === "InitiateCheckout" ||
+      eventName === "Lead" ||
+      eventName === "AbandonCart" ||
+      eventName.indexOf("Abandon") === 0
+    ) {
+      postEvent(eventName, params);
     }
     log(eventName, params);
   }
@@ -246,6 +351,7 @@
   }
 
   function boot() {
+    captureAttribution();
     initMeta();
     initGoogle();
     bindAbandon();
@@ -264,6 +370,7 @@
 
   w.EER = w.EER || {};
   w.EER.track = track;
+  w.EER.attribution = { capture: captureAttribution, get: getAttribution };
   w.EER.cart = {
     read: readCart,
     write: writeCart,

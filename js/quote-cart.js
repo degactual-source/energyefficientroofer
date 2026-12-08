@@ -150,6 +150,8 @@
       var est = runEstimate(false) || (window.EER && EER.cart.read() && EER.cart.read().estimate);
       var rangeText = est ? EER_ESTIMATOR.formatRange(est) : "n/a";
 
+      var attr =
+        (window.EER && EER.attribution && EER.attribution.get && EER.attribution.get()) || {};
       var leadPayload = {
         name: data.name,
         phone: data.phone,
@@ -162,7 +164,29 @@
         source: "instant_estimator_lp",
         lead_source: "Website — Instant Estimator",
         notes: "Landing funnel submit. Estimate shown: " + rangeText,
+        variant: attr.variant || "",
+        variant_key: attr.variant || "",
+        campaign_id: attr.campaign_id || attr.utm_campaign || "",
+        utm_source: attr.utm_source || "",
+        utm_medium: attr.utm_medium || "",
+        utm_campaign: attr.utm_campaign || "",
+        utm_content: attr.utm_content || "",
+        utm_term: attr.utm_term || "",
+        utm: {
+          utm_source: attr.utm_source || "",
+          utm_medium: attr.utm_medium || "",
+          utm_campaign: attr.utm_campaign || "",
+          utm_content: attr.utm_content || "",
+          utm_term: attr.utm_term || "",
+        },
+        city: attr.city || "",
       };
+      if (attr.variant) {
+        leadPayload.notes +=
+          " | variant=" +
+          attr.variant +
+          (attr.utm_campaign ? " campaign=" + attr.utm_campaign : "");
+      }
 
       function finishUi() {
         if (window.EER && EER.cart) {
