@@ -24,3 +24,10 @@ Hosted via GitHub Pages on the `main` branch.
 - Styles: lead funnel + resume bar in `styles.css` (navy `#1B2A4A` / gold `#C5A258`)
 
 Abandoned cart = estimate started / draft filled, form not submitted. Leaving fires `AbandonCart` once per session; other pages show a resume bar.
+
+### CRM webhook
+Set in `js/tracking-config.js`:
+- `leadWebhookUrl` — e.g. your `marketing_agent.lead_webhook` `/leads` URL
+- `leadWebhookToken` — optional Bearer token
+
+On submit the form POSTs name, email, phone, address, reason, and estimate notes to CRM (JobNimbus + local log). Mailto remains a fallback if the webhook is empty or fails.

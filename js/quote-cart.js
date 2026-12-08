@@ -150,37 +150,75 @@
       var est = runEstimate(false) || (window.EER && EER.cart.read() && EER.cart.read().estimate);
       var rangeText = est ? EER_ESTIMATOR.formatRange(est) : "n/a";
 
-      if (window.EER && EER.cart) {
-        EER.cart.completeLead({
-          name: data.name,
-          phone: data.phone,
-          email: data.email,
-          address: data.address,
-          reason: data.reason,
-          source: "instant_estimator_lp",
+      var leadPayload = {
+        name: data.name,
+        phone: data.phone,
+        email: data.email,
+        address: data.address,
+        reason: data.reason,
+        reason_label: reasonLabel(data.reason),
+        size_key: data.sizeKey,
+        estimate: est || null,
+        source: "instant_estimator_lp",
+        lead_source: "Website — Instant Estimator",
+        notes: "Landing funnel submit. Estimate shown: " + rangeText,
+      };
+
+      function finishUi() {
+        if (window.EER && EER.cart) {
+          EER.cart.completeLead(leadPayload);
+        }
+        $("lead-success").hidden = false;
+        form.querySelectorAll("fieldset, .lead-actions, #estimate-panel, #lead-run-estimate").forEach(function (el) {
+          if (el) el.hidden = true;
         });
       }
 
-      var body =
-        "Instant estimate lead%0A" +
-        "Address: " + encodeURIComponent(data.address) + "%0A" +
-        "Home size: " + encodeURIComponent(data.sizeKey) + "%0A" +
-        "Reason: " + encodeURIComponent(reasonLabel(data.reason)) + "%0A" +
-        "Estimate: " + encodeURIComponent(rangeText) + "%0A" +
-        "Name: " + encodeURIComponent(data.name) + "%0A" +
-        "Phone: " + encodeURIComponent(data.phone) + "%0A" +
-        "Email: " + encodeURIComponent(data.email);
+      function mailtoFallback() {
+        var body =
+          "Instant estimate lead%0A" +
+          "Address: " + encodeURIComponent(data.address) + "%0A" +
+          "Home size: " + encodeURIComponent(data.sizeKey) + "%0A" +
+          "Reason: " + encodeURIComponent(reasonLabel(data.reason)) + "%0A" +
+          "Estimate: " + encodeURIComponent(rangeText) + "%0A" +
+          "Name: " + encodeURIComponent(data.name) + "%0A" +
+          "Phone: " + encodeURIComponent(data.phone) + "%0A" +
+          "Email: " + encodeURIComponent(data.email);
+        window.location.href =
+          "mailto:mdemo@georgeshs.com?subject=" +
+          encodeURIComponent("Instant estimate — " + reasonLabel(data.reason)) +
+          "&body=" +
+          body;
+      }
 
-      $("lead-success").hidden = false;
-      form.querySelectorAll("fieldset, .lead-actions, #estimate-panel, #lead-run-estimate").forEach(function (el) {
-        if (el) el.hidden = true;
-      });
+      var cfg = window.EER_TRACKING || {};
+      var webhook = (cfg.leadWebhookUrl || "").trim();
+      if (!webhook) {
+        finishUi();
+        mailtoFallback();
+        return;
+      }
 
-      window.location.href =
-        "mailto:mdemo@georgeshs.com?subject=" +
-        encodeURIComponent("Instant estimate — " + reasonLabel(data.reason)) +
-        "&body=" +
-        body;
+      var headers = { "Content-Type": "application/json" };
+      if (cfg.leadWebhookToken) {
+        headers.Authorization = "Bearer " + cfg.leadWebhookToken;
+      }
+
+      fetch(webhook, {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify(leadPayload),
+        mode: "cors",
+        keepalive: true,
+      })
+        .then(function (res) {
+          finishUi();
+          if (!res.ok) mailtoFallback();
+        })
+        .catch(function () {
+          finishUi();
+          mailtoFallback();
+        });
     });
   }
 
